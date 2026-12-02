@@ -2,7 +2,7 @@
 
 For anyone running this server against knowledge bases they own — installing it, telling it which bases exist and what they are called, deciding what is reachable inside each one, working with notes through a client, and deciding whether it may change anything.
 
-Changing the server's code is a different job and lives in [the developer guides](../developer/README.md).
+Changing the server's code is a different job and lives in [the developer guides](../developer/_index.md).
 
 ## Contents
 

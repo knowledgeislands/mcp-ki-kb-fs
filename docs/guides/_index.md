@@ -6,8 +6,8 @@ Practical instructions for `mcp-ki-kb-fs` — an MCP server that gives a model r
 
 Guides are grouped by the job of the person reading them.
 
-- [User guides](user/README.md) — for anyone pointing this server at knowledge bases they own: installing it, declaring which bases it may reach, scoping what is reachable inside each one, reading and writing notes through a client, choosing how much it may change, and getting unstuck.
-- [Developer guides](developer/README.md) — for anyone changing the code: how the layers fit together, the containment invariants every change has to preserve, and the local loop and its gates.
+- [User guides](user/_index.md) — for anyone pointing this server at knowledge bases they own: installing it, declaring which bases it may reach, scoping what is reachable inside each one, reading and writing notes through a client, choosing how much it may change, and getting unstuck.
+- [Developer guides](developer/_index.md) — for anyone changing the code: how the layers fit together, the containment invariants every change has to preserve, and the local loop and its gates.
 
 There is no separate operator audience, and that is deliberate. This server is a stdio process the client launches on demand: no daemon, no account, no network call, no credential to rotate, and no state between calls beyond an optional local audit log. The person who writes the knowledge-base declaration into a client configuration file is the same person who then asks a question about their own notes, so an operator tier would hold either nothing or a second copy of the user guides. The audit log is the only operator-shaped surface here, and it is one file under `~/.local/state` configured by that same block — so it lives with [Choosing an access level](user/choosing-an-access-level.md), which is the decision that determines whether it ever has anything to record.
 

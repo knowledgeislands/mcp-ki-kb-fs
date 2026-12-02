@@ -38,7 +38,7 @@ New code ships with tests. Coverage thresholds are 100% on everything that is no
 
 Two kinds of change carry an extra obligation.
 
-**Error messages are a contract.** The user guides quote several verbatim, so changing one means updating [the guides](./docs/guides/user/README.md) in the same change.
+**Error messages are a contract.** The user guides quote several verbatim, so changing one means updating [the guides](docs/guides/user/_index.md) in the same change.
 
 **Tool surface changes are wide.** Adding, removing, or renaming a tool touches `src/main/`, `src/tools/`, the `EXPECTED_TOOLS` list in `scripts/smoke.ts`, the inventory table in `README.md`, and `AGENTS.md`.
 
