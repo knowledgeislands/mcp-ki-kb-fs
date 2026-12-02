@@ -1,6 +1,6 @@
 # KB search — KB-SEARCH
 
-This area specifies optional source-authenticated search; [the registry](index.md) owns IDs and conformance. The accepted upstream [adoption decision](../../../ki-agent-backpack/docs/decisions/ADR-KI-HARNESS-TOOLCHAIN-006-qmd-derived-kb-search-index.md) governs its optional scope.
+This area specifies optional source-authenticated search; [the registry](_index.md) owns IDs and conformance. The accepted upstream [adoption decision](../../../ki-agent-backpack/docs/decisions/ADR-KI-HARNESS-TOOLCHAIN-006-qmd-derived-kb-search-index.md) governs its optional scope.
 
 ## User-observable behaviours
 
