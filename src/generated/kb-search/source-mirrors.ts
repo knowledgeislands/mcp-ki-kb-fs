@@ -12,7 +12,16 @@ export type SourceMirrorLabel = {
   issues: readonly string[]
 }
 
-const MIRROR_KEYS = ['mirrors', 'mirror_type', 'mirror_sha256']
+/** A source mirror's fields, `ki-` and kebab case (FM-PREFIX, FIELD-CASE a). */
+const MIRROR_KEYS = ['ki-mirrors', 'ki-mirror-type', 'ki-mirror-sha256']
+/** The mirror fields' old forms, warned on and never read; the one-time migration renames them. */
+const OLD_MIRROR_KEYS: Readonly<Record<string, string>> = {
+  mirrors: 'ki-mirrors',
+  mirror_type: 'ki-mirror-type',
+  mirror_sha256: 'ki-mirror-sha256',
+  'ki-mirror_type': 'ki-mirror-type',
+  'ki-mirror_sha256': 'ki-mirror-sha256'
+}
 
 /** Conservative eligibility check, not a YAML parser. Quoted values remain supported. */
 export const ambiguousMirrorFrontmatter = (raw: string): boolean => {
@@ -20,10 +29,10 @@ export const ambiguousMirrorFrontmatter = (raw: string): boolean => {
   for (const line of raw.split(/\r?\n/)) {
     if (!line.trim() || /^\s*#/.test(line)) continue
     if (/^[ \t]/.test(line)) {
-      if (/^\s*(?:<<|["']?mirror(?:s|_type|_sha256)["']?)\s*:/.test(line)) return true
+      if (/^\s*(?:<<|["']?(?:ki-)?mirror(?:s|[_-]type|[_-]sha256)["']?)\s*:/.test(line)) return true
       continue
     }
-    const match = /^([a-z][a-z0-9_]*)\s*:\s*(.*)$/.exec(line)
+    const match = /^([a-z][a-z0-9_-]*)\s*:\s*(.*)$/.exec(line)
     if (!match || seen.has(match[1]!)) return true
     seen.add(match[1]!)
     if (MIRROR_KEYS.includes(match[1]!) && (/^[&*!>|[{]/.test(match[2]!) || match[2]!.includes('\\'))) return true
@@ -31,7 +40,7 @@ export const ambiguousMirrorFrontmatter = (raw: string): boolean => {
   return false
 }
 
-/** Checks mirror declarations only; `source_*` provenance is a separate relationship and never makes a mirror. */
+/** Checks mirror declarations only; `ki-source-*` provenance is a separate relationship and never makes a mirror. */
 export const classifySourceMirror = ({
   fields,
   body,
@@ -43,7 +52,15 @@ export const classifySourceMirror = ({
   malformed?: boolean
   frontmatter?: string
 }): SourceMirrorLabel => {
+  const referenceLabels = new Set(
+    [...body.matchAll(/^ {0,3}\[([^\]\n]+)\]:/gm)].map((match) => match[1]!.trim().replace(/\s+/g, ' ').toLowerCase())
+  )
   const text = body
+    .replace(/^ {0,3}\[[^\]]+\]:.*$/gm, '')
+    .replace(/!?\[[^\]\n]*\]\[[^\]\n]*\]/g, '')
+    .replace(/!?\[([^\]\n]+)\](?![[(])/g, (link, label: string) =>
+      referenceLabels.has(label.trim().replace(/\s+/g, ' ').toLowerCase()) ? '' : link
+    )
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/^\s{0,3}#{1,6}\s+.*$/gm, '')
     .replace(/!?\[[^\]]*\]\([^)]*\)/g, '')
@@ -63,10 +80,19 @@ export const classifySourceMirror = ({
   }
   if (malformed || (frontmatter !== undefined && ambiguousMirrorFrontmatter(frontmatter)))
     return { ...empty, mirror_content: 'unknown', issues: ['malformed or unsupported frontmatter'] }
+  const old = fields ? Object.keys(OLD_MIRROR_KEYS).filter((key) => Object.hasOwn(fields, key)) : []
+  if (old.length)
+    return {
+      ...empty,
+      mirror_content: 'unknown',
+      issues: old.map(
+        (key) => `\`${key}\` is the old form of \`${OLD_MIRROR_KEYS[key]}\`; the one-time migration renames it`
+      )
+    }
   if (!fields || !MIRROR_KEYS.some((key) => Object.hasOwn(fields, key))) return empty
-  const path = typeof fields['mirrors'] === 'string' ? fields['mirrors'] : null
-  const type = MIRROR_TYPES.find((value) => value === fields['mirror_type']) ?? null
-  const checksum = typeof fields['mirror_sha256'] === 'string' ? fields['mirror_sha256'] : null
+  const path = typeof fields['ki-mirrors'] === 'string' ? fields['ki-mirrors'] : null
+  const type = MIRROR_TYPES.find((value) => value === fields['ki-mirror-type']) ?? null
+  const checksum = typeof fields['ki-mirror-sha256'] === 'string' ? fields['ki-mirror-sha256'] : null
   const issues: string[] = []
   const segments = path?.split('/') ?? []
   if (
@@ -78,9 +104,9 @@ export const classifySourceMirror = ({
     !segments[0]!.endsWith('-sources') ||
     segments.some((segment) => !segment || segment === '.' || segment === '..')
   )
-    issues.push('mirrors must name one file as <store-alias>-sources/<store-relative path>')
-  if (!type) issues.push(`mirror_type must be one of ${MIRROR_TYPES.join(', ')}`)
-  if (!checksum || !/^[0-9a-fA-F]{64}$/.test(checksum)) issues.push('missing or invalid mirror_sha256')
+    issues.push('ki-mirrors must name one file as <store-alias>-sources/<store-relative path>')
+  if (!type) issues.push(`ki-mirror-type must be one of ${MIRROR_TYPES.join(', ')}`)
+  if (!checksum || !/^[0-9a-fA-F]{64}$/.test(checksum)) issues.push('missing or invalid ki-mirror-sha256')
   const declarationValid = !issues.length
   if (type !== 'indexed' && !wordCount) issues.push('mirror body has no content')
   return {

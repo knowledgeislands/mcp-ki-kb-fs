@@ -14,7 +14,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { stringify } from 'yaml'
 import { loadConfig, selectKnowledgeBase } from '../../config/index.js'
-import { ENGINE, modelPaths, sha256 } from '../../generated/kb-search/contract.js'
+import { ENGINE, modelPaths, sha256, ZONES } from '../../generated/kb-search/contract.js'
 import { searchKb, searchResultSchema } from './index.js'
 
 const race = vi.hoisted(() => ({ grown: false }))
@@ -55,7 +55,7 @@ const fixture = () => {
   writeFileSync(join(kb, '.ki.toml'), declaration)
   mkdirSync(join(kb, 'Knowledge'))
   const path = 'Knowledge/Mixed Case Note.md',
-    text = `---\nmirrors: alpha-sources/Records/Alpha.pdf\nmirror_type: summarised\nmirror_sha256: "${'a'.repeat(64)}"\n---\n# Real local title\n\nA local restoration answer belongs to Alpha. ${'durable fact '.repeat(30)}\n`
+    text = `---\nki-mirrors: alpha-sources/Records/Alpha.pdf\nki-mirror-type: summarised\nki-mirror-sha256: "${'a'.repeat(64)}"\n---\n# Real local title\n\nA local restoration answer belongs to Alpha. ${'durable fact '.repeat(30)}\n`
   writeFileSync(join(kb, path), text)
   const key = `documents/${sha256(path)}.md`
   writeFileSync(join(projection, key), text)
@@ -78,7 +78,6 @@ const fixture = () => {
       Calendar: 'Calendar',
       Pillars: 'Knowledge',
       Resources: 'Resources',
-      Streams: 'Streams',
       Admin: 'Admin',
       inbound: 'Incoming',
       outbound: 'Outgoing'
@@ -412,7 +411,7 @@ describe('source-authenticated optional search', () => {
       rmSync(join(f.mapping.projection, f.key))
       const cfg = loadConfig({ MCP_KI_KB_FS_KNOWLEDGE_BASES: JSON.stringify({ test: f.kb }) })
       f.base.zones = selectKnowledgeBase(cfg, 'test').zones
-      f.mapping.zones = { ...f.base.zones }
+      f.mapping.zones = Object.fromEntries(ZONES.map((zone) => [zone, f.base.zones[zone]])) as typeof f.mapping.zones
       f.save()
       await expect(searchKb(f.base, request, f.fetcher)).rejects.toThrow('configuration')
       expect(f.fetcher).not.toHaveBeenCalled()
@@ -453,13 +452,18 @@ describe('source-authenticated optional search', () => {
 it('vendored source has exact pinned upstream digests with only the declared import adaptation', () => {
   const directory = join(import.meta.dirname, '../../generated/kb-search')
   const receipt = JSON.parse(readFileSync(join(directory, 'receipt.json'), 'utf8'))
-  expect(receipt.commit).toBe('2f37fb0e94953ee9911cdf4f262f40176523d03c')
+  expect(receipt.repository).toBe('https://github.com/knowledgeislands/tools-ki')
+  expect(receipt.commit).toBe('ace814f6f2d635d56de4d991fe0dafc4c8ff3476')
   expect(receipt.files['contract.ts'].source_sha256).toBe(
-    '5197d9b37a99784c7134966d32d37eb6d6700fc09663438b135307bf657b6100'
+    'c656f256283ecab5640ac020f66ab38089f38b09041d559456c9e4b42c113b1f'
   )
-  expect(receipt.files['source-mirrors.ts'].source_sha256).toBe(
-    'aeb36ba9e9840989b38f87ff81360c29239fe530ac0aed8fb43e2a0d4f134128'
-  )
+  // The source-mirror helper comes from its canonical copy in ki-agent-backpack's ki-repo-kb, byte for byte.
+  expect(receipt.files['source-mirrors.ts']).toMatchObject({
+    repository: 'https://github.com/knowledgeislands/ki-agent-backpack',
+    commit: '5aad7b65b6878c165cda00e0360f58cae6b5a24e',
+    path: 'skills/repository/ki-repo-kb/scripts/internal/source-mirrors.ts',
+    source_sha256: '3433e9ef0503bdd12ecd596263395617383561e9387ed4fd03db5969e0ace6b7'
+  })
   for (const [name, value] of Object.entries(receipt.files) as [
     string,
     { source_sha256: string; vendored_sha256: string }

@@ -38,7 +38,7 @@ _Evidence:_ `src/main/search/index.test.ts` passes reblessed zone revocation, ow
 
 ### KB-SEARCH-004 — Canonical zone migration
 
-Canonical `skills.ki-repo-kb.zones` MUST own the five zones and quoted `"+"`/`"-"` staging keys. Ordinary file readers retain safe explicit legacy zones and allow-list compatibility, reject conflicts and overlap, and refuse symlinked or oversized declaration files before reading them. Search refuses any retired `knowledgeislands-kb.zones` declaration, including one equal to canonical values. Migration is an explicit owner edit, never an automatic read operation.
+Canonical `skills.ki-repo-kb.zones` MUST own the zones and quoted `"+"`/`"-"` staging keys. Search indexes and compares only the shared search contract's four zones, `Calendar`, `Pillars`, `Resources` and `Admin`, with the two staging areas: `Streams` retired from it with Repository shapes (11), so `zone: "Streams"` is refused, while the ordinary file tools keep reaching a `Streams/` folder until the one-time migration moves its contents. Ordinary file readers retain safe explicit legacy zones and allow-list compatibility, reject conflicts and overlap, and refuse symlinked or oversized declaration files before reading them. Search refuses any retired `knowledgeislands-kb.zones` declaration, including one equal to canonical values. Migration is an explicit owner edit, never an automatic read operation.
 
 _Conformance:_ conforming
 

@@ -12,7 +12,8 @@ import {
   SOURCE_BYTES,
   safeId,
   sha256,
-  validateMapping
+  validateMapping,
+  ZONES
 } from '../../generated/kb-search/contract.js'
 import { isProtectedPath } from '../../utils/protected.js'
 import { assertRealPathWithinRoot, resolveWithinRoot } from '../../utils/utils.js'
@@ -87,11 +88,9 @@ export const loadSearchMapping = async (base: KnowledgeBase) => {
   const declaration = await regular(join(physicalRoot, '.ki.toml'), SOURCE_BYTES)
   if (sha256(declaration) !== mapping.declaration_sha256) return fail('declaration changed')
   const fresh = resolveKiDeclaration(declaration.toString('utf8'))
-  if (
-    Object.entries(fresh.zones).some(
-      ([key, value]) => mapping.zones[key] !== value || base.zones[key as keyof typeof base.zones] !== value
-    )
-  )
+  // Only the search contract's zones are indexed and compared; `Streams` retired from it with Repository shapes (11),
+  // though the file tools still scope to it until the one-time migration moves it.
+  if (ZONES.some((key) => mapping.zones[key] !== fresh.zones[key] || base.zones[key] !== fresh.zones[key]))
     return fail('current canonical zones changed; restart and refresh explicit state')
   const parsed = parse(declaration.toString('utf8'))
   const skills = record(parsed.skills) ? parsed.skills : {}
@@ -108,7 +107,7 @@ export const loadSearchMapping = async (base: KnowledgeBase) => {
   if (
     mapping.purpose.title !== repo.title ||
     mapping.purpose.description !== repo.description ||
-    Object.entries(base.zones).some(([key, value]) => mapping.zones[key] !== value) ||
+    ZONES.some((key) => mapping.zones[key] !== base.zones[key]) ||
     mapping.source_store_declared !== (Array.isArray(repo.store_roles) && repo.store_roles.includes('sources')) ||
     mapping.source_store_binding_declared !== (entry.stores?.sources !== undefined)
   )

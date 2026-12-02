@@ -20,7 +20,7 @@ const fixture = () => {
   const declaration = '[skills.ki-repo]\nrepo_type = "kb"\nrepository = "https://github.com/fixture/alpha"\ntitle = "Alpha"\ndescription = "Synthetic Alpha"\nstore_roles = ["sources"]\n[skills.ki-repo-kb]\n[skills.ki-repo-kb.zones]\nPillars = "Knowledge"\n"+" = "Incoming"\n"-" = "Outgoing"\n'
   writeFileSync(join(kb, '.ki.toml'), declaration)
   mkdirSync(join(kb, 'Knowledge'))
-  const path = 'Knowledge/Mixed Case Note.md', text = `---\nmirrors: alpha-sources/Records/Alpha.pdf\nmirror_type: summarised\nmirror_sha256: "${'a'.repeat(64)}"\n---\n# Real local title\n\nA local restoration answer belongs to Alpha. ${'durable fact '.repeat(30)}\n`
+  const path = 'Knowledge/Mixed Case Note.md', text = `---\nki-mirrors: alpha-sources/Records/Alpha.pdf\nki-mirror-type: summarised\nki-mirror-sha256: "${'a'.repeat(64)}"\n---\n# Real local title\n\nA local restoration answer belongs to Alpha. ${'durable fact '.repeat(30)}\n`
   writeFileSync(join(kb, path), text)
   const key = `documents/${sha256(path)}.md`
   writeFileSync(join(projection, key), text)
@@ -32,7 +32,7 @@ const fixture = () => {
     schema: 'ki/kb-search/v1', registry_id: id, repository: 'https://github.com/fixture/alpha', root: kb,
     trust_boundary: 'alpha-private', index, generation, engine: ENGINE, collections: [index],
     purpose: { title: 'Alpha', description: 'Synthetic Alpha' },
-    zones: { Calendar: 'Calendar', Pillars: 'Knowledge', Resources: 'Resources', Streams: 'Streams', Admin: 'Admin', inbound: 'Incoming', outbound: 'Outgoing' },
+    zones: { Calendar: 'Calendar', Pillars: 'Knowledge', Resources: 'Resources', Admin: 'Admin', inbound: 'Incoming', outbound: 'Outgoing' },
     declaration_sha256: sha256(declaration), projection, config, database, model_cache: cache,
     daemon_url: 'http://127.0.0.1:12345', source_store_declared: true, source_store_binding_declared: true,
     documents: { [key]: { path, sha256: sha256(text) } }

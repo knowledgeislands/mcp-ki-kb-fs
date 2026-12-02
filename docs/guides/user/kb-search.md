@@ -19,7 +19,7 @@ The alias is a client selector; `registry_id` is the stable owner-registered KB 
 
 ## Retrieve and inspect
 
-Choose `query` for lexical plus semantic retrieval and reranking, `search` for lexical retrieval, or `vsearch` for vector retrieval. Optional `zone` names a canonical zone, even when its actual folder has a different name. `path_prefix` restricts results to a safe KB-relative subtree. Start with the default five results; the maximum is fifty.
+Choose `query` for lexical plus semantic retrieval and reranking, `search` for lexical retrieval, or `vsearch` for vector retrieval. Optional `zone` names a canonical zone, `Calendar`, `Pillars`, `Resources`, `Admin`, `inbound` or `outbound`, even when its actual folder has a different name; `Streams` is no longer a search zone. `path_prefix` restricts results to a safe KB-relative subtree. Start with the default five results; the maximum is fifty.
 
 Returned paths and line windows refer to current authorized local Markdown. Read the selected note with `kb_read` before treating a short snippet as complete context. Results are a bounded candidate set, not exhaustive. A mirror label describes declared provenance and text shape, not independent verification of a binary or private source store.
 
