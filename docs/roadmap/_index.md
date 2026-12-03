@@ -1,5 +1,5 @@
 ---
-ki-areas: { FND: 4, TOOL: 4 }
+ki-areas: { FND: 4, TOOL: 5 }
 ki-work: ki.sop.tools
 ---
 
@@ -8,4 +8,4 @@ ki-work: ki.sop.tools
 This ledger reserves fixed issuing-area namespaces. Allocate the next work item in its area as one greater than that area's high-water mark; never lower a value or reuse an issued number after a record is pruned. Reserve a number by committing this ledger's advance on its own before writing the record. Areas are not mutable themes or groups.
 
 - `FND` reserves through `004`.
-- `TOOL` reserves through `004`.
+- `TOOL` reserves through `005`.
