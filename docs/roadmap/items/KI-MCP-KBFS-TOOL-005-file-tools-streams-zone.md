@@ -22,11 +22,11 @@ It is settled whether mcp-ki-kb-fs's file tools stop treating `Streams` as a zon
 
 ## Context
 
-cairn.summit's Repository shapes (11) retires `Streams/` (STREAMS-PLACE a, Kris, 2 December 2026). The search contract dropped its `Streams` zone in tools-ki and in this repository together, at `0617211` here. Only search dropped it: the file tools still treat `Streams` as a zone, so `kb_read` and `kb_list` reach a `Streams/` folder until the one-time migration moves it. That delivery's review left open whether the file tools drop it too.
+cairn.summit's Repository shapes (11) retires `Streams/`. The search contract dropped its `Streams` zone in tools-ki and in this repository together, at `0617211` here. Only search dropped it: the file tools still treat `Streams` as a zone, so `kb_read` and `kb_list` reach a `Streams/` folder until the one-time migration moves it. That delivery's review left open whether the file tools drop it too.
 
 Since that change, search refuses a mapping written before it until `ki kb index` rebuilds the index. tools-ki's changelog says so; this repository's `[Unreleased]` changelog entry for the `Streams` change does not yet.
 
-Captured on Kris's acceptance of the tools-ki side on 3 December 2026 (TOOLS-ACCEPT-CLI a, REGROUP-BATCH, through Loreward), so that neither point lives only in that record's review packet.
+Captured on acceptance of the tools-ki side, so that neither point lives only in that record's review packet.
 
 ## Boundary
 
