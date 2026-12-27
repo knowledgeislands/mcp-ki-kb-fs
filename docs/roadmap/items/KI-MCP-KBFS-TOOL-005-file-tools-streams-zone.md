@@ -1,7 +1,7 @@
 ---
 ki-id: KI-MCP-KBFS-TOOL-005
 ki-area: TOOL
-title: File tools Streams zone
+title: Changelog index-rebuild warning
 ki-project: tools-burndown
 ki-priority: low
 ki-size: s
@@ -11,10 +11,10 @@ ki-blocks: []
 ki-blocked-by: []
 ki-baseline-ref: null
 ki-created-at: 2026-12-03T08:02:00Z
-ki-updated-at: 2026-12-03T08:02:00Z
+ki-updated-at: 2026-12-27T13:32:21Z
 ---
 
-# KI-MCP-KBFS-TOOL-005: File tools Streams zone
+# KI-MCP-KBFS-TOOL-005: Changelog index-rebuild warning
 
 ## Goal
 
