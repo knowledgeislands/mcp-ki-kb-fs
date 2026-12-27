@@ -460,9 +460,9 @@ it('vendored source has exact pinned upstream digests with only the declared imp
   // The source-mirror helper comes from its canonical copy in ki-agent-backpack's ki-repo-kb, byte for byte.
   expect(receipt.files['source-mirrors.ts']).toMatchObject({
     repository: 'https://github.com/knowledgeislands/ki-agent-backpack',
-    commit: '5aad7b65b6878c165cda00e0360f58cae6b5a24e',
+    commit: 'cd3465afb8076cee4e668d72ec53af81a0dd7279',
     path: 'skills/repository/ki-repo-kb/scripts/internal/source-mirrors.ts',
-    source_sha256: '3433e9ef0503bdd12ecd596263395617383561e9387ed4fd03db5969e0ace6b7'
+    source_sha256: '51e6b35bd3adad702f7fcab107a2683a8890d23783d5498ea353ca6cd30d587f'
   })
   for (const [name, value] of Object.entries(receipt.files) as [
     string,
