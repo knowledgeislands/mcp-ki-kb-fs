@@ -18,21 +18,17 @@ ki-updated-at: 2026-12-03T08:02:00Z
 
 ## Goal
 
-It is settled whether mcp-ki-kb-fs's file tools stop treating `Streams` as a zone, as `kb_search` already has, and the release notes tell users to re-index after upgrading.
+This repository's `[Unreleased]` changelog entry for the `Streams` change warns, in one line, that an existing search index is refused until `ki kb index` rebuilds it.
 
 ## Context
 
-cairn.summit's Repository shapes (11) retires `Streams/`. The search contract dropped its `Streams` zone in tools-ki and in this repository together, at `0617211` here. Only search dropped it: the file tools still treat `Streams` as a zone, so `kb_read` and `kb_list` reach a `Streams/` folder until the one-time migration moves it. That delivery's review left open whether the file tools drop it too.
-
-Since that change, search refuses a mapping written before it until `ki kb index` rebuilds the index. tools-ki's changelog says so; this repository's `[Unreleased]` changelog entry for the `Streams` change does not yet.
-
-Captured on acceptance of the tools-ki side, so that neither point lives only in that record's review packet.
+Since the search contract dropped its `Streams` zone, search refuses a mapping written before it until `ki kb index` rebuilds the index. tools-ki's changelog says so; this repository's entry does not yet.
 
 ## Boundary
 
-- **In:** deciding whether the file tools drop `Streams` as a zone, and doing so if they do, with tests and the guide; a line in the changelog's `Streams` entry saying that an existing search index is refused until `ki kb index` rebuilds it.
-- **Out:** the one-time migration that moves `Streams/` content, step 16 of Repository shapes (11); the search contract, which already dropped the zone.
+- **In:** one line in the changelog's `Streams` entry saying that an existing search index is refused until `ki kb index` rebuilds it.
+- **Out:** the file tools' treatment of `Streams`, the one-time migration that moves `Streams/` content, and the search contract, which already dropped the zone.
 
 ## Discussion
 
-Whether the file tools should drop `Streams` before the migration has moved every Knowledge Base off it, or only after, is the open question.
+Captured as triage for Kris to adopt or cancel.
