@@ -366,7 +366,7 @@ describe('path hardening', () => {
   })
 
   it('readNote escapes root via symlink (realpath check)', async () => {
-    const outside = path.join(ROOT_PATH, '..', 'kb-test-outside')
+    const outside = path.join(ROOT_PATH, '..', `kb-test-outside-${process.pid}`)
     try {
       await fs.mkdir(outside, { recursive: true })
       await fs.writeFile(path.join(outside, 'secret.md'), 'leaked', 'utf-8')
@@ -378,7 +378,7 @@ describe('path hardening', () => {
   })
 
   it('writeNote escapes root via symlink (realpath check)', async () => {
-    const outside = path.join(ROOT_PATH, '..', 'kb-test-outside-w')
+    const outside = path.join(ROOT_PATH, '..', `kb-test-outside-w-${process.pid}`)
     try {
       await fs.mkdir(outside, { recursive: true })
       await fs.symlink(outside, zp('leakdir'))

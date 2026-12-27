@@ -83,17 +83,17 @@ describe('assertRealPathWithinRoot', () => {
     await fs.mkdir(path.join(tmpRoot, 'inner'), { recursive: true })
     await fs.writeFile(path.join(tmpRoot, 'inner', 'leaf.md'), 'x', 'utf-8')
     // Symlink pointing out of the root for the symlink-escape test
-    await fs.mkdir(path.join(tmpRoot, '..', 'outside'), { recursive: true })
-    await fs.writeFile(path.join(tmpRoot, '..', 'outside', 'secret.md'), 's', 'utf-8')
+    await fs.mkdir(path.join(tmpRoot, '..', `outside-${process.pid}`), { recursive: true })
+    await fs.writeFile(path.join(tmpRoot, '..', `outside-${process.pid}`, 'secret.md'), 's', 'utf-8')
     try {
-      await fs.symlink(path.join(tmpRoot, '..', 'outside'), path.join(tmpRoot, 'link-outside'))
+      await fs.symlink(path.join(tmpRoot, '..', `outside-${process.pid}`), path.join(tmpRoot, 'link-outside'))
     } catch {
       // already exists from a previous run
     }
   })
 
   afterAll(async () => {
-    await fs.rm(path.join(tmpRoot, '..', 'outside'), { recursive: true, force: true })
+    await fs.rm(path.join(tmpRoot, '..', `outside-${process.pid}`), { recursive: true, force: true })
     await fs.rm(tmpRoot, { recursive: true, force: true })
   })
 
